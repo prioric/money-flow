@@ -34,7 +34,7 @@ WORDS = {
     "status": "Status",
     "key": "A band is as wide as its amount. A share is drawn as that part of the total. "
            "Where the parts of one side add up to less than the total, the rest of the total has no band.",
-    "units_note": "Each unit's figures stand on their own. The units do not add up to the company's total.",
+    "units_note": "Each unit stands on its own. The page does not add the units up.",
 }
 
 SYMBOL = {"EUR": "€", "USD": "$", "GBP": "£", "JPY": "¥", "CHF": "CHF ", "INR": "₹"}

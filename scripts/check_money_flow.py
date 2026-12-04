@@ -69,6 +69,9 @@ def close(a, b):
 
 
 def check_figure(where, fig, data, chapters, faults, share_ok=True):
+    if not isinstance(fig, dict):
+        faults.append(f"{where}: a figure must be an object with written, amount or share, period, chapter and quote")
+        return
     need = ["written", "period", "chapter", "quote"]
     miss = [k for k in need if not str(fig.get(k, "")).strip()]
     if miss:
@@ -129,7 +132,7 @@ def check_figure(where, fig, data, chapters, faults, share_ok=True):
         return
 
     written = clean(fig["written"])
-    if written not in quote:
+    if not re.search(r"(?<![\d.,])" + re.escape(written) + r"(?![\d])(?![.,]\d)", quote):
         faults.append(f"{where}: written {fig['written']!r} is not in the quote")
         return
     parsed = parse_written(written)
@@ -167,6 +170,17 @@ def check_data(company, data, final):
                 faults.append(f"money_flow.json: missing {k}")
     if faults:
         return faults
+    for k in ("company", "title", "period", "currency", "unit", "status"):
+        if not isinstance(data.get(k, ""), str):
+            faults.append(f"{k}: write it as text in quotes, such as \"2025\"")
+    for k in ("money_in", "money_out", "units", "other_sums"):
+        if k in data and not isinstance(data[k], list):
+            faults.append(f"{k}: write it as a list in square brackets")
+    for k in ("total",):
+        if not isinstance(data.get(k), dict):
+            faults.append(f"{k}: write it as an object with label and figure")
+    if faults:
+        return faults
     if str(data["unit"]).lower() not in UNIT:
         faults.append(f"unit: {data['unit']!r} is not one of '', 'k', 'm', 'bn'")
     title = str(data["title"]).strip()
@@ -186,9 +200,11 @@ def check_data(company, data, final):
         return faults
 
     total = data["total"]
-    if not str(total.get("label", "")).strip() or "figure" not in total:
+    if not isinstance(total, dict) or not str(total.get("label", "")).strip() or "figure" not in total:
         faults.append("total: needs label and figure")
         return faults
+    if len(str(total["label"])) > LABEL_MAX:
+        faults.append(f"total: label has {len(str(total['label']))} characters, at most {LABEL_MAX}")
     if "amount" not in total["figure"]:
         faults.append("total: the total needs an amount, not a share")
         return faults
@@ -385,7 +401,14 @@ def main():
     except json.JSONDecodeError as e:
         print(f"money_flow.json is not valid JSON: {e}")
         return 2
-    faults = check_data(company, data, a.final)
+    if not isinstance(data, dict):
+        print("money_flow.json: the file must hold one object")
+        print("1 fault(s)")
+        return 2
+    try:
+        faults = check_data(company, data, a.final)
+    except (KeyError, TypeError, ValueError, AttributeError) as e:
+        faults = [f"money_flow.json: a part has the wrong form ({type(e).__name__}: {e}); compare it with the template"]
     if (company / "money_flow.html").exists():
         if not faults:
             faults += check_page(company, data)
