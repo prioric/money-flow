@@ -282,7 +282,17 @@ def check_data(company, data, final):
         if n.replace(",", "") not in allowed:
             faults.append(f"title: the number {n} is not a figure of the page")
 
-    texts = [("title", title)]
+    for key in ("units_title", "other_sums_title"):
+        sub = str(data.get(key) or "").strip()
+        if not sub:
+            continue
+        if len(sub) > TITLE_MAX or not sub.endswith(".") or re.search(r"[.!?]\s+\S", sub[:-1]):
+            faults.append(f"{key}: write one sentence of at most {TITLE_MAX} characters that ends with a full stop")
+        for n in NUMBER.findall(sub):
+            if n.replace(",", "") not in allowed:
+                faults.append(f"{key}: the number {n} is not a figure of the page")
+    texts = [("title", title), ("units_title", data.get("units_title", "")),
+             ("other_sums_title", data.get("other_sums_title", ""))]
     texts += [(f"{side}[{i}].label", p.get("label", "")) for side in ("money_in", "money_out")
               for i, p in enumerate(data.get(side) or [])]
     texts += [(f"other_sums[{i}].label", s.get("label", "")) for i, s in enumerate(data.get("other_sums") or [])]

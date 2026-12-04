@@ -5,7 +5,7 @@
 ## From top to bottom
 
 1. **The title** from the data file, and under it the company, the period, the currency and the total.
-2. **The key**: "A band is as wide as its amount. A share is drawn as that part of the total."
+2. **The key**: "A band is as wide as its amount. A share is drawn as that part of the total. Where the parts of one side add up to less than the total, the rest of the total has no band."
 3. **The band.**
    - The total stands in the middle as a grey block, 420 pixels tall. That height sets the page's one scale.
    - "Where it came from" stands on the left, one box per part, top to bottom in the order of the data file. A blue-green ribbon joins each box to the total, as tall as the part's amount at both ends.
@@ -13,9 +13,9 @@
    - The ribbons fill the total from the top down. When the parts of one side add up to less than the total, the rest of the total has no ribbon on that side, no label and no number.
    - A box is at least as tall as its ribbon and its two lines of text: the label in bold and the figure under it. A share prints as its percentage.
    - A side with no parts is not drawn, and the band gets narrower.
-4. **Business units**, when the data file has units. One row per unit, largest sales first. The sales bar is dark, the operating result bar under it is grey, and both start from one zero line on one scale. A loss is red, runs left of the zero line and prints with a minus sign.
+4. **Business units**, when the data file has units, under `units_title` when it is written. A note says each unit's figures stand on their own and do not add up to the company's total. One row per unit, largest sales first. The sales bar is dark, the operating result bar under it is grey, and both start from one zero line on one scale. A loss is red, runs left of the zero line and prints with a minus sign.
 5. **Other sums of the period**, when the data file has them: one line each, the figure in bold, then the label. The note says each sum stands on its own.
-6. **Every amount and its source**: one row per figure, with the figure as printed, its label, the quoted chapter line, the source bracket from that line or its table, and the chapter file.
+6. **Every amount and its source**: one row per figure, with the figure as printed, its label, the quoted chapter line (a table row reads as its cells with a dot between them), the source bracket that closes the quoted sentence, or for a table row the bracket of its row, header or the line above, and the chapter file.
 7. **The status line.** In red while it says draft.
 
 ## Amounts as printed

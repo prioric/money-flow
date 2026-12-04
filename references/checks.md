@@ -5,7 +5,7 @@
 ## The data file
 
 1. `money_flow.json` is valid JSON with `company`, `title`, `period`, `currency`, `unit`, `status` and `total`. `unit` is `""`, `k`, `m` or `bn`.
-2. The title is one sentence of at most 160 characters that ends with a full stop. Every number in it is a figure of the page or the period.
+2. The title is one sentence of at most 160 characters that ends with a full stop. Every number in it is a figure of the page or the period. The same holds for `units_title` and `other_sums_title` when they are written.
 3. `status` is `draft, not checked by a person` or `checked by {name} on {YYYY-MM-DD}`. With `--final`, only the second form passes.
 4. Every figure has `written`, `period`, `chapter`, `quote`, and exactly one of `amount` and `share`. The total, the units and the other sums take `amount` only. Every label and unit name has at most 40 characters.
 5. The quote sits in the named chapter file, inside one line. Before the comparison both texts lose their bold and italic marks (`**`, `__`, `*`), curly quotes become straight, and each run of spaces becomes one space. Nothing else is forgiven.

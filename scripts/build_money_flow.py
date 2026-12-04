@@ -32,7 +32,9 @@ WORDS = {
     "source": "Source",
     "chapter": "Chapter",
     "status": "Status",
-    "key": "A band is as wide as its amount. A share is drawn as that part of the total.",
+    "key": "A band is as wide as its amount. A share is drawn as that part of the total. "
+           "Where the parts of one side add up to less than the total, the rest of the total has no band.",
+    "units_note": "Each unit's figures stand on their own. The units do not add up to the company's total.",
 }
 
 SYMBOL = {"EUR": "€", "USD": "$", "GBP": "£", "JPY": "¥", "CHF": "CHF ", "INR": "₹"}
@@ -289,21 +291,37 @@ def table_context(lines, i):
 
 
 def source_of(company, fig):
-    """The source bracket of a figure's quoted line: on the line, or for a table row in the row, the
-    header row or the one line above the table. Empty when none is found."""
+    """The source bracket of a figure: the first one after the quote on its line, else the last one
+    before it; for a table row with none, the header row or the one line above the table."""
     path = Path(company) / "chapters" / str(fig.get("chapter", ""))
     if not path.exists():
         return ""
     lines = path.read_text(encoding="utf-8").splitlines()
     quote = clean(fig.get("quote", ""))
     for i, line in enumerate(lines):
-        if quote and quote in clean(line):
-            places = [line] + (list(table_context(lines, i)) if is_row(line) else [])
-            for p in places:
+        c = clean(line)
+        if not quote or quote not in c:
+            continue
+        at = c.index(quote) + len(quote)
+        after = SOURCE_BRACKET.findall(c[at:])
+        before = SOURCE_BRACKET.findall(c[:at])
+        if after or before:
+            return after[0] if after else before[-1]
+        if is_row(line):
+            for p in table_context(lines, i):
                 found = SOURCE_BRACKET.findall(p)
                 if found:
-                    return " ".join(found)
+                    return found[-1]
     return ""
+
+
+def shown_quote(quote):
+    """A table row reads as its cells with a dot between them, without the pipes."""
+    q = str(quote).strip()
+    if q.startswith("|"):
+        cells = [c.strip() for c in q.strip("|").split("|")]
+        return " · ".join(c for c in cells if c)
+    return q
 
 
 def is_draft(status):
@@ -322,15 +340,17 @@ def build(company):
         items = "\n".join(
             f'<li data-figure="sum:{i}"><b>{esc(printed(s["figure"], data))}</b> {esc(s["label"])}</li>'
             for i, s in enumerate(data["other_sums"]))
-        sums = (f'<section><h2>{esc(words["other_sums"])}</h2><p class="note">{esc(words["other_sums_note"])}</p>'
+        sums = (f'<section><h2>{esc(data.get("other_sums_title") or words["other_sums"])}</h2><p class="note">{esc(words["other_sums_note"])}</p>'
                 f'<ul class="sums">{items}</ul></section>')
 
     units = units_svg(data, words)
-    units_html = f'<section><h2>{esc(words["units"])}</h2>{units}</section>' if units else ""
+    units_title = data.get("units_title") or words["units"]
+    units_html = (f'<section><h2>{esc(units_title)}</h2><p class="note">{esc(words["units_note"])}</p>'
+                  f'{units}</section>') if units else ""
 
     src_rows = "\n".join(
         f'<tr><td class="num">{esc(printed(f, data))}</td><td>{esc(label)}</td>'
-        f'<td class="quote">{esc(f["quote"])}</td><td>{esc(source_of(company, f))}</td>'
+        f'<td class="quote">{esc(shown_quote(f["quote"]))}</td><td>{esc(source_of(company, f))}</td>'
         f'<td>{esc(f["chapter"])}</td></tr>'
         for _mark, label, f in all_figures(data))
 

@@ -12,6 +12,8 @@
 | `currency` | `EUR`, `USD`, `GBP` or another three-letter code. |
 | `unit` | The unit of every `amount`: `m` for millions, `bn` for billions, `k` for thousands, or `""` for whole units. |
 | `status` | `draft, not checked by a person`. A person changes it to `checked by {name} on {YYYY-MM-DD}`. |
+| `units_title` | Optional. One sentence that says what the unit bars show, such as "Specialised Nutrition earned €337m on sales of €1,349m." Every number in it must be a figure of the page. Without it the heading reads "Business units". |
+| `other_sums_title` | Optional. One sentence that says what the other sums show, in the same form. Without it the heading reads "Other sums of the period". |
 | `language` | Optional. The page's language code, such as `nl`. Default `en`. |
 | `page_words` | Optional. Replaces the page's fixed English words, for a page in another language. The keys are in `WORDS` at the top of `scripts/build_money_flow.py`. |
 
