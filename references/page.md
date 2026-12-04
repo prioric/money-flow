@@ -15,7 +15,7 @@
    - A side with no parts is not drawn, and the band gets narrower.
 4. **Business units**, when the data file has units, under `units_title` when it is written. A note says the page does not add the units up. One row per unit, largest sales first. The sales bar is dark, the operating result bar under it is grey, and both start from one zero line on one scale. A loss is red, runs left of the zero line and prints with a minus sign.
 5. **Other sums of the period**, when the data file has them: one line each, the figure in bold, then the label. The note says each sum stands on its own.
-6. **Every amount and its source**: one row per figure, with the figure as printed, its label, the quoted chapter line (a table row reads as its cells with a dot between them), the source bracket that closes the quoted sentence, or for a table row the bracket of its row, header or the line above, and the chapter file.
+6. **Every amount and its source**: one row per figure, with the figure as printed, its label, the quoted chapter line (a table row reads as its cells with a dot between them; a line already shown in the row above reads "Same line as above."), the source bracket that closes the quoted sentence, or for a table row the bracket of its row, header or the line above, and the chapter file.
 7. **The status line.** In red while it says draft.
 
 ## Amounts as printed
