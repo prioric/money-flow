@@ -30,6 +30,7 @@ WORDS = {
     "figure": "Figure",
     "line": "Chapter line",
     "source": "Source",
+    "same_line": "Same line as above.",
     "chapter": "Chapter",
     "status": "Status",
     "key": "A band is as wide as its amount. A share is drawn as that part of the total. "
@@ -348,11 +349,15 @@ def build(company):
     units_html = (f'<section><h2>{esc(units_title)}</h2><p class="note">{esc(words["units_note"])}</p>'
                   f'{units}</section>') if units else ""
 
-    src_rows = "\n".join(
-        f'<tr><td class="num">{esc(printed(f, data))}</td><td>{esc(label)}</td>'
-        f'<td class="quote">{esc(shown_quote(f["quote"]))}</td><td>{esc(source_of(company, f))}</td>'
-        f'<td>{esc(f["chapter"])}</td></tr>'
-        for _mark, label, f in all_figures(data))
+    rows, last = [], None
+    for _mark, label, f in all_figures(data):
+        here = (f["chapter"], clean(f["quote"]))
+        quote = words["same_line"] if here == last else shown_quote(f["quote"])
+        last = here
+        rows.append(f'<tr><td class="num">{esc(printed(f, data))}</td><td>{esc(label)}</td>'
+                    f'<td class="quote">{esc(quote)}</td><td>{esc(source_of(company, f))}</td>'
+                    f'<td>{esc(f["chapter"])}</td></tr>')
+    src_rows = "\n".join(rows)
 
     status = data.get("status", "draft, not checked by a person")
     hashes = build_hashes(company)
