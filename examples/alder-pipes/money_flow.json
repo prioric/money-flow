@@ -1,0 +1,33 @@
+{
+  "company": "Alder Pipes",
+  "title": "Alder Pipes took in €84m in 2025, and Westland paid 46% of it.",
+  "period": "2025",
+  "currency": "EUR",
+  "unit": "m",
+  "status": "draft, not checked by a person",
+  "total": {
+    "label": "Revenue",
+    "figure": {"written": "€84m", "amount": 84, "period": "2025",
+               "chapter": "03_competition.md", "quote": "| Alder Pipes | €84m | 65% | 5.6% |"}
+  },
+  "money_in": [
+    {"label": "Westland water board",
+     "figure": {"written": "46%", "share": 46, "period": "2025",
+                "chapter": "02_customers.md", "quote": "| Westland | 46% |"}},
+    {"label": "The six smaller water boards",
+     "figure": {"written": "41%", "share": 41, "period": "2025",
+                "chapter": "02_customers.md", "quote": "| The six smaller water boards | 41% |"}},
+    {"label": "The two gas network operators",
+     "figure": {"written": "13%", "share": 13, "period": "2025",
+                "chapter": "02_customers.md", "quote": "| The two gas network operators | 13% |"}}
+  ],
+  "money_out": [],
+  "units": [],
+  "other_sums": [
+    {"label": "Second welding crew, paid from cash",
+     "figure": {"written": "€3 million", "amount": 3, "period": "2025",
+                "chapter": "08_capital_moves.md",
+                "quote": "Alder spent €3 million on a second welding crew in 2025, paid from cash."}}
+  ],
+  "page_words": {}
+}

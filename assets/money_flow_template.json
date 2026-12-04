@@ -1,0 +1,27 @@
+{
+  "company": "",
+  "title": "",
+  "period": "",
+  "currency": "",
+  "unit": "m",
+  "status": "draft, not checked by a person",
+  "total": {
+    "label": "",
+    "figure": {"written": "", "amount": 0, "period": "", "chapter": "", "quote": ""}
+  },
+  "money_in": [
+    {"label": "", "figure": {"written": "", "amount": 0, "period": "", "chapter": "", "quote": ""}}
+  ],
+  "money_out": [
+    {"label": "", "figure": {"written": "", "amount": 0, "period": "", "chapter": "", "quote": ""}}
+  ],
+  "units": [
+    {"name": "",
+     "sales": {"written": "", "amount": 0, "period": "", "chapter": "", "quote": ""},
+     "result": {"written": "", "amount": 0, "period": "", "chapter": "", "quote": ""}}
+  ],
+  "other_sums": [
+    {"label": "", "figure": {"written": "", "amount": 0, "period": "", "chapter": "", "quote": ""}}
+  ],
+  "page_words": {}
+}
