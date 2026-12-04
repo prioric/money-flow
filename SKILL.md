@@ -56,7 +56,7 @@ Draw flows of one period only. A balance at a date (cash, debt, the value of a p
 
 ### 4. Write the data file
 
-Copy `{skill}/assets/money_flow_template.json` to `{company}/money_flow.json` and fill it in as [references/money_flow_data.md](references/money_flow_data.md) says. Delete every part you leave empty. For each figure, copy the figure as the chapter writes it into `written`, and copy the piece of the chapter line that holds it into `quote`. When you draw units or other sums, write `units_title` and `other_sums_title` as one sentence each that says what those figures show.
+Copy `{skill}/assets/money_flow_template.json` to `{company}/money_flow.json` and fill it in as [references/money_flow_data.md](references/money_flow_data.md) says. Delete every part you leave empty. For each figure, copy the figure as the chapter writes it into `written`, and copy the piece of the chapter line that holds it into `quote`. When you draw units or other sums, write `units_title` and `other_sums_title` as one sentence each that names the plainest contrast in those figures, such as the unit with the largest result and the unit with a loss. A sentence that only says what the chart is, such as "The units show their sales", is too weak.
 
 ### 5. Check the data file
 
